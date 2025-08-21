@@ -1,102 +1,97 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import React from 'react';
+import { motion } from 'framer-motion';
+import Link from 'next/link';
+import { WeatherWidget, LiveboardWidget, Clock, SystemStatus, LiveboardAPITest, AnnouncementForm, AnnouncementsList } from '@/components';
+import { useAuthContext } from '@/contexts/AuthContext';
+import Navbar from '@/components/layout/Navbar';
+
+export default function HomePage() {
+  const { isAuthenticated } = useAuthContext();
+  
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+      {/* Header avec navbar harmonisée */}
+      <Navbar />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+      {/* Contenu principal */}
+      <main className="py-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Titre de la page */}
+          <div className="text-center mb-8">
+            <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-2">
+              Bienvenue sur la plateforme Infolab
+            </h1>
+            <p className="text-lg text-gray-600 dark:text-gray-400">
+              en temps réel pour Louvain-la-Neuve
+            </p>
+          </div>
+
+          {/* Grille des widgets */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {/* Widget Météo */}
+            <WeatherWidget 
+              city="Ottignies-Louvain-la-Neuve"
+              refreshInterval={300000} // 5 minutes
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+
+            {/* Widget Transport */}
+            <LiveboardWidget />
+          </div>
+
+          {/* Section des statistiques */}
+          {isAuthenticated && (
+            <div className="mt-12 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-2xl border border-blue-200 dark:border-blue-700 p-8">
+              <div className="text-center">
+                <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+                  📊 Analysez vos données
+                </h2>
+                <p className="text-lg text-gray-600 dark:text-gray-400 mb-6">
+                  Accédez aux statistiques détaillées de vos capteurs environnementaux
+                </p>
+                <Link
+                  href="/statistics"
+                  className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-medium rounded-xl hover:from-blue-600 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105"
+                >
+                  📈 Voir les statistiques
+                </Link>
+              </div>
+            </div>
+          )}
+
+          {/* Section des annonces */}
+          <div className="mt-12">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {/* Formulaire d'ajout d'annonce (utilisateurs connectés uniquement) */}
+              <AnnouncementForm />
+              
+              {/* Liste des annonces existantes */}
+              <AnnouncementsList />
+            </div>
+          </div>
+
+          {/* Section d'informations système */}
+          <div className="mt-12">
+            <SystemStatus />
+          </div>
+
+          {/* Section de test de l'API Liveboard */}
+          <div className="mt-8">
+            <LiveboardAPITest />
+          </div>
+
+          
         </div>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+
+      {/* Footer simplifié */}
+      <footer className="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 py-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center text-sm text-gray-600 dark:text-gray-400">
+            © 2025 Plateforme Infolab Louvain-la-Neuve. Données en temps réel.
+          </div>
+        </div>
       </footer>
     </div>
   );
